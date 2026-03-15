@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our People — Alicia & Brandon</title>
+<style>
+  :root {
+    --coral: #E85D24;
+    --coral-light: #FAECE7;
+    --coral-dark: #993C1D;
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --teal-dark: #085041;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --amber-dark: #854F0B;
+    --purple: #534AB7;
+    --purple-light: #EEEDFE;
+    --purple-dark: #3C3489;
+    --blue: #185FA5;
+    --blue-light: #E6F1FB;
+    --blue-dark: #0C447C;
+    --green: #3B6D11;
+    --green-light: #EAF3DE;
+    --green-dark: #27500A;
+    --pink: #993556;
+    --pink-light: #FBEAF0;
+    --pink-dark: #72243E;
+    --gray: #5F5E5A;
+    --gray-light: #F1EFE8;
+    --gray-dark: #444441;
+    --text: #2C2C2A;
+    --text-muted: #5F5E5A;
+    --bg: #FAF9F7;
+    --card-bg: #FFFFFF;
+    --border: rgba(0,0,0,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* Header */
+  .header { background: var(--coral); color: white; padding: 32px 20px 24px; text-align: center; }
+  .header h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.5px; }
+  .header p { font-size: 14px; opacity: 0.85; margin-top: 6px; }
+  .header .count { display: inline-block; margin-top: 12px; background: rgba(255,255,255,0.2); border-radius: 20px; padding: 4px 14px; font-size: 13px; }
+
+  /* Filters */
+  .filters-wrap { background: white; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+  .search-wrap { padding: 12px 16px 0; }
+  .search-wrap input { width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 24px; font-size: 15px; background: var(--bg); color: var(--text); outline: none; }
+  .search-wrap input:focus { border-color: var(--coral); }
+  .filters { display: flex; gap: 8px; padding: 10px 16px 12px; overflow-x: auto; scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  .filter-btn { white-space: nowrap; padding: 6px 14px; border-radius: 20px; border: 1.5px solid var(--border); background: white; font-size: 13px; color: var(--text-muted); cursor: pointer; transition: all 0.15s; flex-shrink: 0; }
+  .filter-btn:hover { border-color: var(--coral); color: var(--coral); }
+  .filter-btn.active { border-color: transparent; color: white; }
+
+  /* Grid */
+  .grid { padding: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; max-width: 1100px; margin: 0 auto; }
+
+  /* Card */
+  .card { background: var(--card-bg); border-radius: 16px; border: 1px solid var(--border); overflow: hidden; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+  .card-top { padding: 18px 18px 12px; display: flex; align-items: center; gap: 14px; }
+  .avatar { width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 600; color: white; }
+  .card-name { font-size: 15px; font-weight: 600; line-height: 1.3; }
+  .card-location { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 18px 14px; }
+  .tag { font-size: 11px; padding: 3px 9px; border-radius: 10px; font-weight: 500; }
+  .card-connection { padding: 0 18px 14px; font-size: 13px; color: var(--text-muted); line-height: 1.5; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 2px; }
+
+  /* Chapter colors */
+  .ch-family { background: var(--coral); }
+  .ch-peacecorps { background: var(--teal); }
+  .ch-carnegie { background: var(--amber); }
+  .ch-ihi { background: var(--blue); }
+  .ch-teaching { background: var(--purple); }
+  .ch-dc { background: var(--pink); }
+  .ch-sf { background: var(--green); }
+  .ch-mentors { background: #B5651D; }
+  .ch-college { background: var(--gray); }
+
+  .tag-family { background: var(--coral-light); color: var(--coral-dark); }
+  .tag-peacecorps { background: var(--teal-light); color: var(--teal-dark); }
+  .tag-carnegie { background: var(--amber-light); color: var(--amber-dark); }
+  .tag-ihi { background: var(--blue-light); color: var(--blue-dark); }
+  .tag-teaching { background: var(--purple-light); color: var(--purple-dark); }
+  .tag-dc { background: var(--pink-light); color: var(--pink-dark); }
+  .tag-sf { background: var(--green-light); color: var(--green-dark); }
+  .tag-mentors { background: #FFF3E0; color: #8B4513; }
+  .tag-college { background: var(--gray-light); color: var(--gray-dark); }
+
+  /* Modal */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 100; align-items: flex-end; justify-content: center; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: white; border-radius: 24px 24px 0 0; width: 100%; max-width: 600px; max-height: 88vh; overflow-y: auto; padding-bottom: 32px; }
+  .modal-handle { width: 40px; height: 4px; background: var(--border); border-radius: 2px; margin: 12px auto 0; }
+  .modal-header { padding: 20px 24px 16px; display: flex; align-items: center; gap: 16px; }
+  .modal-avatar { width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700; color: white; flex-shrink: 0; }
+  .modal-name { font-size: 20px; font-weight: 700; }
+  .modal-location { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+  .modal-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 24px 16px; }
+  .modal-section { padding: 0 24px; margin-bottom: 16px; }
+  .modal-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); margin-bottom: 6px; }
+  .modal-text { font-size: 15px; line-height: 1.6; color: var(--text); }
+  .modal-divider { height: 1px; background: var(--border); margin: 0 24px 16px; }
+  .modal-close { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border-radius: 50%; background: var(--bg); border: none; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text-muted); }
+  .modal-overlay { position: fixed; }
+
+  .empty { text-align: center; padding: 60px 20px; color: var(--text-muted); font-size: 15px; grid-column: 1/-1; }
+
+  @media (max-width: 480px) {
+    .grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Our People</h1>
+  <p>Alicia & Brandon · Summer 2026</p>
+  <div class="count" id="count-label">Loading guests...</div>
+</div>
+
+<div class="filters-wrap">
+  <div class="search-wrap">
+    <input type="text" id="search" placeholder="Search by name, location..." oninput="render()">
+  </div>
+  <div class="filters" id="filters"></div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div class="modal-header">
+      <div class="modal-avatar" id="modal-avatar"></div>
+      <div>
+        <div class="modal-name" id="modal-name"></div>
+        <div class="modal-location" id="modal-location"></div>
+      </div>
+    </div>
+    <div class="modal-tags" id="modal-tags"></div>
+    <div class="modal-divider"></div>
+    <div class="modal-section">
+      <div class="modal-label">How we know them</div>
+      <div class="modal-text" id="modal-connection"></div>
+    </div>
+    <div class="modal-divider" id="modal-divider-fun"></div>
+    <div class="modal-section" id="modal-fun-wrap">
+      <div class="modal-label">Fun fact</div>
+      <div class="modal-text" id="modal-fun"></div>
+    </div>
+    <div class="modal-divider" id="modal-divider-ask"></div>
+    <div class="modal-section" id="modal-ask-wrap">
+      <div class="modal-label">Ask me about</div>
+      <div class="modal-text" id="modal-ask"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const CHAPTERS = {
+  family:    { label: 'Family',            cls: 'family' },
+  peacecorps:{ label: 'Peace Corps',       cls: 'peacecorps' },
+  carnegie:  { label: 'Carnegie',          cls: 'carnegie' },
+  ihi:       { label: 'IHI',               cls: 'ihi' },
+  teaching:  { label: "Alicia's Teaching", cls: 'teaching' },
+  dc:        { label: 'DC',                cls: 'dc' },
+  sf:        { label: 'SF',                cls: 'sf' },
+  mentors:   { label: 'Mentors',           cls: 'mentors' },
+  college:   { label: 'College & School',  cls: 'college' },
+};
+
+const GUESTS = [
+  { id:1,  name:'Alicia & Brandon', location:'San Francisco, CA', chapters:['sf'], connection:'The bride and groom — 10 years in the making!', fun:'', ask:'' },
+  { id:2,  name:'Linda Jean Voth & Jim Ayars', location:'Fresno, CA', chapters:['family'], connection:"Brandon's mom and her boyfriend Jim.", fun:'', ask:'' },
+  { id:3,  name:'Uriah Voth', location:'Santa Ana, CA', chapters:['family'], connection:"Brandon's nephew.", fun:'', ask:'' },
+  { id:4,  name:'Brooks Martin', location:'South Lake Tahoe, CA', chapters:['family'], connection:"Brandon's brother-in-law.", fun:'', ask:'' },
+  { id:5,  name:'Leith Poole', location:'Saipan, MP', chapters:['family'], connection:"Brandon's brother (half) — coming all the way from Saipan.", fun:'', ask:'' },
+  { id:6,  name:'Paul & Jennifer Poole', location:'Crystal Beach, TX', chapters:['family'], connection:"Brandon's brother (half) Paul and his wife Jennifer.", fun:'', ask:'' },
+  { id:7,  name:'Kyle & Hope Poole', location:'Montgomery, TX', chapters:['family'], connection:"Brandon's nephew — Paul's son.", fun:'', ask:'' },
+  { id:8,  name:'Ashley & Merle Aber', location:'Montgomery, TX', chapters:['family'], connection:"Brandon's niece — Paul's daughter.", fun:'', ask:'' },
+  { id:9,  name:'Amy Holliday & Tom Yalung', location:'El Dorado Hills, CA', chapters:['family'], connection:"Amy is Linda's best friend — part of the family in every way.", fun:'', ask:'' },
+  { id:10, name:'Micah Hackett', location:'San Francisco, CA', chapters:['family','sf'], connection:"Alicia's cousin, based right here in SF.", fun:'', ask:'' },
+  { id:11, name:'Nathan Grunow', location:'Denver, CO', chapters:['family'], connection:"Alicia's brother.", fun:'', ask:'' },
+  { id:12, name:'Lucie Kuhlmann & Mark Clitnovici', location:'Windsor, CO', chapters:['family'], connection:"Alicia's step-sister Lucie and her husband Mark.", fun:'', ask:'' },
+  { id:13, name:'Sam & Colleen Kuhlmann', location:'Palisade, CO', chapters:['family'], connection:"Alicia's step-brother Sam and his wife Colleen.", fun:'', ask:'' },
+  { id:14, name:'Antony Clitnovici & Julia Kennedy', location:'Timnath, CO', chapters:['family'], connection:"Mark's son Antony and his partner Julia.", fun:'', ask:'' },
+  { id:15, name:'Jim & Vicki Grunow', location:'Boise, ID', chapters:['family'], connection:"Alicia's dad Jim and stepmom Vicki.", fun:'', ask:'' },
+  { id:16, name:'Anita Mohr & Mark Betley', location:'Utica, NY', chapters:['family'], connection:"Alicia's mom Anita and her husband Mark.", fun:'', ask:'' },
+  { id:17, name:'Kevin Rehak & Aylin Ulku', location:'San Francisco, CA', chapters:['peacecorps','sf'], connection:"Kevin served with Brandon in the Peace Corps. Now neighbors in SF.", fun:'', ask:'' },
+  { id:18, name:'Rhiannon Stack', location:'Fresno, CA', chapters:['peacecorps'], connection:"Rhiannon served with Brandon in the Peace Corps.", fun:'', ask:'' },
+  { id:19, name:'Isaac Wohl & Aysha Ghadiali', location:'Washington, DC', chapters:['peacecorps','dc'], connection:"Isaac served with Brandon in the Peace Corps and was part of the DC crew.", fun:'', ask:'' },
+  { id:20, name:'Brehan Doud & Meredith Kimball', location:'Seattle, WA', chapters:['peacecorps','dc'], connection:"Brehan served with Brandon in the Peace Corps and was part of the DC world. Meredith worked at IHI.", fun:'', ask:'' },
+  { id:21, name:'Jeannie & Dave Myung', location:'Saratoga, CA', chapters:['carnegie'], connection:"Jeannie is Alicia's friend from Stanford and the Carnegie community.", fun:'', ask:'' },
+  { id:22, name:'Sandra Park & Jon Dolle', location:'Oakland, CA', chapters:['carnegie','sf'], connection:"Sandra is Alicia's business partner and co-author — they wrote a book together. A colleague of both.", fun:'', ask:'' },
+  { id:23, name:'Eva Mejia & Juan Lezama Pacheco', location:'Pacifica, CA', chapters:['carnegie','sf'], connection:"Eva is Alicia's friend and colleague from Carnegie.", fun:'', ask:'' },
+  { id:24, name:'Karon Klipple & Bryan Chavez', location:'El Prado, NM', chapters:['carnegie'], connection:"Karon is Alicia's friend from Carnegie.", fun:'', ask:'' },
+  { id:25, name:'Louis & Kim Gomez', location:'Las Vegas, NV', chapters:['carnegie','mentors'], connection:"Louis is Alicia's mentor from Carnegie — and a mentor to both of us.", fun:'', ask:'' },
+  { id:26, name:'Manuel & Gaby Meraz', location:'Cuauhtémoc, Chihuahua', chapters:['teaching'], connection:"Manuel was Alicia's student — coming all the way from Chihuahua, Mexico.", fun:'', ask:'' },
+  { id:27, name:'Heriberto & Ivan Juarez', location:'Brighton, CO', chapters:['teaching'], connection:"Heriberto was Alicia's student.", fun:'', ask:'' },
+  { id:28, name:'Raul Huerta', location:'Denver, CO', chapters:['teaching'], connection:"Raul was Alicia's student.", fun:'', ask:'' },
+  { id:29, name:'Jonathan & Sherry Lachman', location:'San Francisco, CA', chapters:['dc','sf'], connection:"Friends of both — originally Brandon's friend from DC, now firmly part of SF life.", fun:'', ask:'' },
+  { id:30, name:'Nelly Ganesan', location:'Washington, DC', chapters:['dc','ihi'], connection:"Good friend of both — originally Brandon's colleague from IHI, part of the DC world.", fun:'', ask:'' },
+  { id:31, name:'Lloyd & Judy Provost', location:'Wimberley, TX', chapters:['ihi','mentors'], connection:"Mentors to both Alicia and Brandon, through IHI. Driving up from Taos.", fun:'', ask:'' },
+  { id:32, name:'Phil & Emily Williams', location:'Ukiah, CA', chapters:['college'], connection:"Phil is Brandon's friend from college.", fun:'', ask:'' },
+  { id:33, name:'Annaliese Griffin & Tom Mylan', location:'Brattleboro, VT', chapters:['college'], connection:"Annaliese is Alicia's friend from college.", fun:'', ask:'' },
+  { id:34, name:'Julie Hong & Seung Yu', location:'Bronx, NY', chapters:['college'], connection:"Julie is Alicia's friend from high school.", fun:'', ask:'' },
+];
+
+let activeFilter = 'all';
+
+function initials(name) {
+  return name.split(' ').filter(w => w.length > 1 && w !== '&').slice(0,2).map(w => w[0]).join('').toUpperCase();
+}
+
+function chapterColor(ch) {
+  const map = { family:'#E85D24', peacecorps:'#1D9E75', carnegie:'#BA7517', ihi:'#185FA5', teaching:'#534AB7', dc:'#993556', sf:'#3B6D11', mentors:'#B5651D', college:'#5F5E5A' };
+  return map[ch] || '#888';
+}
+
+function buildFilters() {
+  const wrap = document.getElementById('filters');
+  const all = document.createElement('button');
+  all.className = 'filter-btn active';
+  all.textContent = 'Everyone';
+  all.style.background = '#E85D24';
+  all.onclick = () => setFilter('all');
+  wrap.appendChild(all);
+  Object.entries(CHAPTERS).forEach(([key, ch]) => {
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn';
+    btn.textContent = ch.label;
+    btn.dataset.key = key;
+    btn.onclick = () => setFilter(key);
+    wrap.appendChild(btn);
+  });
+}
+
+function setFilter(key) {
+  activeFilter = key;
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.remove('active');
+    b.style.background = '';
+    b.style.borderColor = '';
+    b.style.color = '';
+  });
+  const active = key === 'all'
+    ? document.querySelector('.filter-btn')
+    : document.querySelector(`.filter-btn[data-key="${key}"]`);
+  if (active) {
+    active.classList.add('active');
+    const col = key === 'all' ? '#E85D24' : chapterColor(key);
+    active.style.background = col;
+    active.style.borderColor = col;
+    active.style.color = 'white';
+  }
+  render();
+}
+
+function render() {
+  const q = document.getElementById('search').value.toLowerCase().trim();
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  const filtered = GUESTS.filter(g => {
+    const matchFilter = activeFilter === 'all' || g.chapters.includes(activeFilter);
+    const matchSearch = !q || g.name.toLowerCase().includes(q) || g.location.toLowerCase().includes(q) || g.connection.toLowerCase().includes(q);
+    return matchFilter && matchSearch;
+  });
+  document.getElementById('count-label').textContent = `${filtered.length} ${filtered.length === 1 ? 'guest' : 'guests'} joining the celebration`;
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="empty">No guests found</div>';
+    return;
+  }
+  filtered.forEach(g => {
+    const primaryCh = g.chapters[0];
+    const col = chapterColor(primaryCh);
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.onclick = () => openModal(g);
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="avatar" style="background:${col}">${initials(g.name)}</div>
+        <div>
+          <div class="card-name">${g.name}</div>
+          <div class="card-location">${g.location}</div>
+        </div>
+      </div>
+      <div class="card-tags">${g.chapters.map(c => `<span class="tag tag-${c}">${CHAPTERS[c].label}</span>`).join('')}</div>
+      <div class="card-connection">${g.connection}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function openModal(g) {
+  const primaryCh = g.chapters[0];
+  const col = chapterColor(primaryCh);
+  document.getElementById('modal-avatar').style.background = col;
+  document.getElementById('modal-avatar').textContent = initials(g.name);
+  document.getElementById('modal-name').textContent = g.name;
+  document.getElementById('modal-location').textContent = g.location;
+  document.getElementById('modal-tags').innerHTML = g.chapters.map(c => `<span class="tag tag-${c}">${CHAPTERS[c].label}</span>`).join('');
+  document.getElementById('modal-connection').textContent = g.connection;
+  const hasFun = g.fun && g.fun.trim();
+  const hasAsk = g.ask && g.ask.trim();
+  document.getElementById('modal-fun-wrap').style.display = hasFun ? '' : 'none';
+  document.getElementById('modal-divider-fun').style.display = hasFun ? '' : 'none';
+  document.getElementById('modal-fun').textContent = g.fun;
+  document.getElementById('modal-ask-wrap').style.display = hasAsk ? '' : 'none';
+  document.getElementById('modal-divider-ask').style.display = hasAsk ? '' : 'none';
+  document.getElementById('modal-ask').textContent = g.ask;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+buildFilters();
+render();
+</script>
+</body>
+</html>
